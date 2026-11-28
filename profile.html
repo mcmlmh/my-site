@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf6ff">
+  <meta name="description" content="종로 탐험가를 소개합니다. 좋아하는 취미와 음식, 그리고 목표를 만나 보세요.">
+  <title>종로 탐험가 | 나를 소개합니다</title>
+  <style>
+    :root {
+      --sky: #eaf6ff;
+      --sky-deep: #cce9fb;
+      --blue: #367daf;
+      --blue-dark: #20577f;
+      --ink: #263f51;
+      --muted: #6e8493;
+      --white: #ffffff;
+      --line: #d9ebf6;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 5% 5%, rgba(176, 221, 246, .55), transparent 33%),
+        radial-gradient(ellipse at 96% 75%, rgba(195, 230, 249, .6), transparent 30%),
+        #f5fbff;
+      color: var(--ink);
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .page { width: min(100% - 36px, 940px); margin: 0 auto; padding: 45px 0 54px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 7vw, 62px);
+      border: 1px solid rgba(54, 125, 175, .1);
+      border-radius: 30px;
+      background: linear-gradient(135deg, #fffaf3 0%, #fff1e2 100%);
+      box-shadow: 0 22px 60px rgba(64, 124, 160, .12);
+    }
+    .hero::after {
+      position: absolute;
+      top: -82px;
+      right: -55px;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(54, 125, 175, .15);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(54, 125, 175, .035), 0 0 0 58px rgba(54, 125, 175, .025);
+      content: "";
+      pointer-events: none;
+    }
+    .eyebrow { margin: 0 0 13px; color: var(--blue); font-size: .78rem; font-weight: 850; letter-spacing: .15em; }
+    h1 { position: relative; z-index: 1; margin: 0; color: var(--blue-dark); font-size: clamp(2.5rem, 8vw, 4.35rem); font-weight: 850; letter-spacing: -.075em; line-height: 1.13; }
+    .hero-copy { position: relative; z-index: 1; max-width: 560px; margin: 17px 0 0; color: var(--muted); font-size: clamp(.96rem, 2vw, 1.1rem); line-height: 1.85; }
+    .hero-label { display: inline-flex; align-items: center; gap: 7px; margin-top: 25px; padding: 8px 13px; border: 1px solid #d9eefa; border-radius: 999px; background: rgba(255,255,255,.78); color: var(--blue-dark); font-size: .79rem; font-weight: 750; }
+    .hero-label span { color: #e4a941; }
+
+    section { margin-top: 23px; }
+    .section-card { padding: clamp(24px, 5vw, 38px); border: 1px solid var(--line); border-radius: 24px; background: rgba(255,255,255,.9); box-shadow: 0 12px 34px rgba(64, 124, 160, .07); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+    .section-heading h2 { margin: 0; color: var(--blue-dark); font-size: clamp(1.3rem, 4vw, 1.75rem); letter-spacing: -.055em; }
+    .section-heading p { margin: 0; color: #8ba1af; font-size: .75rem; font-weight: 750; letter-spacing: .1em; }
+
+    .hobby-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .hobby-card { display: block; min-height: 185px; padding: 21px; border: 1px solid #dcecf6; border-radius: 19px; background: linear-gradient(150deg, #f7fcff, #eaf6ff); transition: transform .2s ease, box-shadow .2s ease; }
+    .hobby-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(64, 124, 160, .11); }
+    a.hobby-card:focus-visible { outline: 3px solid #367daf; outline-offset: 3px; }
+    .hobby-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 16px; background: #d8efff; font-size: 1.45rem; }
+    .hobby-card h3 { margin: 16px 0 5px; color: var(--blue-dark); font-size: 1.05rem; letter-spacing: -.035em; }
+    .hobby-card p { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.65; }
+    .card-more { display: inline-block; margin-top: 12px; color: var(--blue); font-size: .76rem; font-weight: 800; }
+
+    .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .detail { display: flex; align-items: flex-start; gap: 13px; padding: 18px; border: 1px solid #e2eef5; border-radius: 17px; background: #fff; }
+    .detail-icon { display: grid; flex: 0 0 40px; width: 40px; height: 40px; place-items: center; border-radius: 13px; background: #eef8ff; font-size: 1.15rem; }
+    .detail-label { margin: 0 0 3px; color: #8298a6; font-size: .73rem; font-weight: 750; }
+    .detail-value { margin: 0; color: var(--ink); font-size: .94rem; font-weight: 750; line-height: 1.5; }
+    .goal { grid-column: 1 / -1; border-color: #cfe8f7; background: linear-gradient(110deg, #eff9ff, #f8fcff); }
+    .goal .detail-value { color: var(--blue-dark); }
+
+    .closing { margin: 23px 0 0; padding: 23px; border-radius: 20px; background: #e5f3fc; color: #54748a; font-size: .89rem; text-align: center; }
+    .closing strong { color: var(--blue-dark); }
+    .page-footer { padding: 26px 12px 0; color: var(--muted); text-align: center; }
+    .page-footer p { margin: 0 0 4px; color: var(--blue-dark); font-size: .9rem; font-weight: 800; }
+    .page-footer time { font-size: .77rem; }
+
+    @media (max-width: 650px) {
+      .page { width: min(100% - 24px, 520px); padding: 18px 0 28px; }
+      .hero { border-radius: 24px; }
+      .hero::after { top: -105px; right: -145px; }
+      .section-card { border-radius: 20px; }
+      .hobby-grid { grid-template-columns: 1fr; gap: 10px; }
+      .hobby-card { display: grid; grid-template-columns: 48px 1fr; align-items: center; column-gap: 14px; min-height: 0; padding: 16px; }
+      .hobby-icon { grid-row: span 2; }
+      .hobby-card h3 { align-self: end; margin: 0 0 3px; }
+      .hobby-card p { align-self: start; }
+      .details-grid { grid-template-columns: 1fr; }
+      .goal { grid-column: auto; }
+      .section-heading { align-items: start; flex-direction: column; gap: 3px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">A LITTLE INTRODUCTION</p>
+      <h1>안녕하세요,<br>종로 탐험가입니다.</h1>
+      <p class="hero-copy">익숙한 길에서도 새로운 풍경을 발견하고, 좋은 순간을 사진으로 남기는 걸 좋아합니다. 천천히 배우고 직접 만들어 가는 일도 즐깁니다.</p>
+      <div class="hero-label"><span aria-hidden="true">✦</span> 오늘도 새로운 것을 발견하는 중</div>
+    </header>
+
+    <section class="section-card" aria-labelledby="hobbies-title">
+      <div class="section-heading">
+        <h2 id="hobbies-title">제가 좋아하는 취미</h2>
+        <p>MY HOBBIES</p>
+      </div>
+      <div class="hobby-grid">
+        <article class="hobby-card">
+          <div class="hobby-icon" aria-hidden="true">⛰️</div>
+          <h3>등산</h3>
+          <p>산길을 걸으며 맑은 공기와 새로운 풍경을 만나요.</p>
+        </article>
+        <article class="hobby-card">
+          <div class="hobby-icon" aria-hidden="true">📷</div>
+          <h3>사진</h3>
+          <p>마음에 드는 빛과 순간을 사진으로 기록해요.</p>
+        </article>
+        <a class="hobby-card" href="coffee.html" aria-label="커피 내리기 취미 상세 정보 보기">
+          <div class="hobby-icon" aria-hidden="true">☕</div>
+          <h3>커피 내리기</h3>
+          <p>원두와 물을 바꿔가며 나만의 한 잔을 찾아요.</p>
+          <span class="card-more">커피 정보 보기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="about-title">
+      <div class="section-heading">
+        <h2 id="about-title">나에 대한 작은 정보</h2>
+        <p>A FEW FAVORITES</p>
+      </div>
+      <div class="details-grid">
+        <article class="detail">
+          <span class="detail-icon" aria-hidden="true">🥘</span>
+          <div><p class="detail-label">좋아하는 음식</p><p class="detail-value">김치찌개</p></div>
+        </article>
+        <article class="detail">
+          <span class="detail-icon" aria-hidden="true">🧭</span>
+          <div><p class="detail-label">별명</p><p class="detail-value">종로 탐험가</p></div>
+        </article>
+        <article class="detail goal">
+          <span class="detail-icon" aria-hidden="true">✨</span>
+          <div><p class="detail-label">나의 목표</p><p class="detail-value">업무 자동화 프로그램 직접 만들기</p></div>
+        </article>
+      </div>
+    </section>
+
+    <p class="closing">좋아하는 것을 꾸준히 탐험하며, <strong>직접 만드는 목표</strong>에 한 걸음씩 다가가고 있어요.</p>
+    <footer class="page-footer">
+      <p>방문해 주셔서 감사합니다</p>
+      <time id="today-date"></time>
+    </footer>
+  </main>
+  <script>
+    const today = new Date();
+    document.querySelector("#today-date").textContent = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      weekday: "long"
+    }).format(today);
+  </script>
+</body>
+</html>

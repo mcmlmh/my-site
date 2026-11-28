@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7efe5">
+  <title>온기커피 | 우리 동네 카페</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --cream: #fff3cc;
+      --paper: #fffaf3;
+      --ink: #123b74;
+      --muted: #315985;
+      --coffee: #0047ab;
+      --rust: #0047ab;
+      --line: #eadbca;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 18px;
+      background:
+        radial-gradient(ellipse at 8% 12%, rgba(226, 177, 126, .22), transparent 32%),
+        radial-gradient(ellipse at 94% 88%, rgba(189, 104, 71, .12), transparent 30%),
+        var(--cream);
+      color: var(--ink);
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+
+    .menu-board {
+      width: min(100%, 680px);
+      margin: 0 auto;
+      padding: clamp(26px, 7vw, 54px);
+      border: 1px solid rgba(117, 74, 53, .12);
+      border-radius: 28px;
+      background: rgba(255, 250, 243, .94);
+      box-shadow: 0 22px 65px rgba(83, 52, 35, .12);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 15px;
+      color: var(--rust);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .17em;
+    }
+
+    .eyebrow::before {
+      width: 25px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Batang", serif;
+      font-size: clamp(2.35rem, 9vw, 4rem);
+      font-weight: 600;
+      letter-spacing: -.06em;
+      line-height: 1;
+    }
+
+    .subtitle {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: .98rem;
+      line-height: 1.7;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 39px 0 13px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.06rem;
+      letter-spacing: .02em;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .menu-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .menu-item {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      min-height: 72px;
+      padding: 10px 13px;
+      border-radius: 16px;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-2px);
+      background: #f5eadc;
+    }
+
+    .cup {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid #ead4bd;
+      border-radius: 14px;
+      background: #f8eddf;
+      font-size: 1.25rem;
+    }
+
+    .drink-name {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 750;
+    }
+
+    .drink-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .recommendation {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #f2dfc9;
+      color: #0047ab;
+      font-size: .68rem;
+      font-weight: 750;
+      letter-spacing: .01em;
+    }
+
+    .drink-note {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: .77rem;
+      line-height: 1.4;
+    }
+
+    .price {
+      padding-left: 8px;
+      color: var(--coffee);
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      margin: 30px 0 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    .footer-message,
+    .business-hours { margin: 0; }
+
+    .business-hours strong { color: var(--coffee); }
+
+    @media (max-width: 420px) {
+      body { padding: 16px 12px; }
+      .menu-board { border-radius: 22px; }
+      .menu-item { grid-template-columns: 42px minmax(0, 1fr) auto; gap: 11px; padding-inline: 7px; }
+      .cup { width: 40px; height: 40px; }
+      .drink-note { font-size: .72rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="menu-board">
+    <header>
+      <p class="eyebrow">NEIGHBORHOOD COFFEE</p>
+      <h1>온기커피</h1>
+      <p class="subtitle">동네 한켠, 천천히 쉬어 가는 곳<br>매일 정성껏 내리는 커피를 만나 보세요.</p>
+    </header>
+
+    <section aria-labelledby="coffee-heading">
+      <div class="section-heading">
+        <h2 id="coffee-heading">커피 메뉴</h2>
+        <span>COFFEE · 5가지</span>
+      </div>
+      <ul class="menu-list">
+        <li class="menu-item">
+          <span class="cup" aria-hidden="true">☕</span>
+          <div><div class="drink-title"><p class="drink-name">아메리카노</p><span class="recommendation">오늘의 추천</span></div><p class="drink-note">고소하고 깔끔한 오늘의 원두</p></div>
+          <span class="price">₩4,000</span>
+        </li>
+        <li class="menu-item">
+          <span class="cup" aria-hidden="true">☕</span>
+          <div><p class="drink-name">카페라떼</p><p class="drink-note">부드러운 우유와 진한 에스프레소</p></div>
+          <span class="price">₩4,500</span>
+        </li>
+        <li class="menu-item">
+          <span class="cup" aria-hidden="true">☕</span>
+          <div><p class="drink-name">카푸치노</p><p class="drink-note">폭신한 우유 거품을 가득 담아</p></div>
+          <span class="price">₩4,500</span>
+        </li>
+        <li class="menu-item">
+          <span class="cup" aria-hidden="true">☕</span>
+          <div><p class="drink-name">바닐라 라떼</p><p class="drink-note">은은한 바닐라 향과 달콤한 여운</p></div>
+          <span class="price">₩5,000</span>
+        </li>
+        <li class="menu-item">
+          <span class="cup" aria-hidden="true">☕</span>
+          <div><p class="drink-name">카페모카</p><p class="drink-note">초콜릿과 커피의 달콤한 만남</p></div>
+          <span class="price">₩5,000</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-message"><span aria-hidden="true">✦</span> 따뜻한 커피 한 잔, 오늘도 좋은 하루 되세요 <span aria-hidden="true">✦</span></p>
+      <p class="business-hours">영업시간 · 매일 <strong>08:00–22:00</strong></p>
+    </footer>
+  </main>
+</body>
+</html>
