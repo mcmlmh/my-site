@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7ef">
+  <meta name="description" content="온라인 쇼핑몰을 위한 친환경 포장재, 그린팩 무료 샘플 상담을 신청해 보세요.">
+  <title>그린팩 | 포장부터 더 나은 선택</title>
+  <style>
+    :root {
+      --forest: #173d32;
+      --green: #2e7256;
+      --leaf: #78a76b;
+      --lime: #d9e8c8;
+      --cream: #f4f7ef;
+      --paper: #fffefa;
+      --ink: #24372f;
+      --muted: #64766d;
+      --line: #dce5d9;
+      --shadow: 0 20px 55px rgba(23, 61, 50, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+    .site-header {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      right: 0;
+      left: 0;
+      padding: 21px 0;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--forest); font-size: 1.2rem; font-weight: 850; letter-spacing: -.05em; }
+    .brand-mark { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 12px 12px 12px 4px; background: var(--green); color: white; }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .nav-link { color: #456157; font-size: .9rem; font-weight: 700; }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--green);
+      color: white;
+      font-size: .92rem;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(46, 114, 86, .17);
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--forest); }
+    .button svg { width: 17px; height: 17px; }
+    .button-light { background: white; color: var(--forest); box-shadow: 0 8px 22px rgba(23, 61, 50, .08); }
+    .button-light:hover { background: #f2f7ee; color: var(--forest); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 150px 0 86px;
+      background: linear-gradient(120deg, #f4f7ef 0%, #edf4e7 58%, #e3eedb 100%);
+    }
+    .hero::before, .hero::after { position: absolute; border-radius: 50%; content: ""; pointer-events: none; }
+    .hero::before { top: 30px; right: -160px; width: 520px; height: 520px; background: rgba(120, 167, 107, .10); }
+    .hero::after { right: 12%; bottom: -235px; width: 430px; height: 430px; border: 1px solid rgba(46, 114, 86, .13); }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 48px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; color: var(--green); font-size: .79rem; font-weight: 850; letter-spacing: .12em; }
+    .eyebrow::before { width: 23px; height: 2px; background: currentColor; content: ""; }
+    h1 { max-width: 610px; margin: 0; color: var(--forest); font-size: clamp(2.5rem, 5.2vw, 4.35rem); font-weight: 850; letter-spacing: -.075em; line-height: 1.18; }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-copy { max-width: 500px; margin: 22px 0 28px; color: #52675c; font-size: 1.05rem; line-height: 1.85; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .hero-note { display: flex; align-items: center; gap: 8px; margin: 17px 0 0; color: var(--muted); font-size: .8rem; }
+    .hero-note svg { width: 16px; height: 16px; color: var(--green); }
+
+    .visual { position: relative; display: grid; min-height: 390px; place-items: center; }
+    .visual-glow { position: absolute; width: min(100%, 390px); aspect-ratio: 1; border-radius: 50%; background: #dbe9cf; }
+    .package-scene { position: relative; width: min(100%, 440px); height: 350px; }
+    .box { position: absolute; top: 76px; left: 22%; display: grid; width: 245px; height: 203px; place-items: center; transform: rotate(-7deg); border: 1px solid #d0b991; border-radius: 9px; background: linear-gradient(145deg, #e8d8b9, #d9c49c); box-shadow: 15px 22px 32px rgba(57, 74, 52, .16); }
+    .box::before { position: absolute; top: 0; left: 48%; width: 45px; height: 100%; background: rgba(255, 253, 237, .53); content: ""; }
+    .box-stamp { position: relative; z-index: 1; display: grid; width: 102px; height: 102px; place-items: center; border: 1px solid rgba(46, 114, 86, .55); border-radius: 50%; color: var(--green); text-align: center; transform: rotate(7deg); }
+    .box-stamp svg { width: 27px; height: 27px; margin-bottom: -6px; }
+    .box-stamp span { font-size: .63rem; font-weight: 850; letter-spacing: .13em; }
+    .paper { position: absolute; top: 31px; right: 2%; width: 150px; height: 195px; padding: 17px; transform: rotate(9deg); border: 1px solid #e1e8d8; border-radius: 6px; background: #fffefa; box-shadow: 8px 13px 25px rgba(57, 74, 52, .10); }
+    .paper-leaf { display: grid; width: 100%; height: 100%; place-items: center; border: 1px dashed #b7c9aa; border-radius: 3px; color: var(--leaf); }
+    .paper-leaf svg { width: 67px; height: 67px; }
+    .mailers { position: absolute; right: 7%; bottom: 4px; display: flex; align-items: end; gap: 8px; transform: rotate(7deg); }
+    .mailer { width: 72px; height: 108px; border: 1px solid #c9d8bd; border-radius: 5px 5px 14px 14px; background: linear-gradient(145deg, #e2ebd7, #c9dbc0); box-shadow: 5px 10px 16px rgba(57, 74, 52, .12); }
+    .mailer:nth-child(2) { width: 86px; height: 125px; background: linear-gradient(145deg, #d5e4c9, #b9d0ad); }
+    .mailer:nth-child(3) { width: 62px; height: 91px; }
+    .float-tag { position: absolute; z-index: 2; bottom: 44px; left: 0; display: flex; align-items: center; gap: 9px; padding: 12px 16px; border: 1px solid #e6eddf; border-radius: 14px; background: rgba(255, 254, 250, .95); box-shadow: var(--shadow); color: var(--forest); font-size: .78rem; font-weight: 800; }
+    .float-tag svg { width: 19px; height: 19px; color: var(--green); }
+
+    section { padding: 88px 0; }
+    .section-head { max-width: 660px; margin: 0 auto 40px; text-align: center; }
+    .section-kicker { margin: 0 0 10px; color: var(--green); font-size: .77rem; font-weight: 850; letter-spacing: .13em; }
+    h2 { margin: 0; color: var(--forest); font-size: clamp(1.8rem, 3.7vw, 2.7rem); font-weight: 850; letter-spacing: -.065em; line-height: 1.3; }
+    .section-desc { margin: 14px 0 0; color: var(--muted); font-size: .96rem; line-height: 1.8; }
+
+    .problem { background: #fffefa; }
+    .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .problem-card { min-height: 190px; padding: 25px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+    .problem-icon { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 14px; background: #edf4e7; color: var(--green); }
+    .problem-icon svg { width: 21px; height: 21px; }
+    .problem-card h3 { margin: 19px 0 8px; color: var(--forest); font-size: 1.03rem; letter-spacing: -.035em; }
+    .problem-card p { margin: 0; color: var(--muted); font-size: .87rem; line-height: 1.7; }
+    .problem-bottom { margin: 27px 0 0; color: var(--green); font-size: 1rem; font-weight: 800; text-align: center; }
+
+    .products { background: var(--cream); }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .product-card { overflow: hidden; border: 1px solid #e1e8d9; border-radius: 19px; background: var(--paper); }
+    .product-art { display: grid; height: 180px; place-items: center; background: linear-gradient(145deg, #e6efdc, #d5e5ca); }
+    .product-shape { position: relative; display: grid; width: 118px; height: 110px; place-items: center; border: 1px solid #c6b18a; border-radius: 8px; background: linear-gradient(140deg, #eadcbc, #d6c29b); box-shadow: 8px 12px 17px rgba(23, 61, 50, .12); color: var(--green); }
+    .product-shape svg { width: 38px; height: 38px; }
+    .product-card:nth-child(2) .product-shape { width: 100px; height: 120px; border-color: #c2d1b8; border-radius: 5px 5px 18px 18px; background: linear-gradient(140deg, #edf3e8, #cbdcc1); }
+    .product-card:nth-child(3) .product-shape { width: 132px; height: 75px; border-color: #d4ccae; border-radius: 8px; background: linear-gradient(140deg, #faf7e9, #e8dfc5); }
+    .product-copy { padding: 20px 21px 23px; }
+    .product-copy h3 { margin: 0 0 7px; color: var(--forest); font-size: 1.08rem; }
+    .product-copy p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.7; }
+
+    .benefits { background: var(--forest); color: white; }
+    .benefits .section-kicker { color: #b6d5a7; }
+    .benefits h2 { color: white; }
+    .benefits .section-desc { color: #c7d6cc; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .benefit-card { padding: 25px; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; background: rgba(255,255,255,.06); }
+    .benefit-number { display: inline-grid; width: 37px; height: 37px; place-items: center; border-radius: 50%; background: #d9e8c8; color: var(--forest); font-size: .82rem; font-weight: 900; }
+    .benefit-card h3 { margin: 20px 0 8px; font-size: 1.07rem; letter-spacing: -.035em; }
+    .benefit-card p { margin: 0; color: #c7d6cc; font-size: .87rem; line-height: 1.75; }
+
+    .stories { background: #fffefa; }
+    .story-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .story-card { padding: 27px; border: 1px dashed #cbd8c5; border-radius: 18px; background: #fbfcf8; }
+    .story-label { display: inline-flex; padding: 5px 10px; border-radius: 999px; background: #eaf2e4; color: var(--green); font-size: .7rem; font-weight: 850; }
+    .story-card blockquote { margin: 17px 0 18px; color: #52675c; font-size: .96rem; font-weight: 650; line-height: 1.8; }
+    .story-meta { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: .78rem; }
+    .story-avatar { display: grid; width: 33px; height: 33px; place-items: center; border-radius: 50%; background: #dae9cf; color: var(--green); font-weight: 850; }
+
+    .consult { background: linear-gradient(180deg, #f4f7ef, #edf4e7); }
+    .consult-grid { display: grid; grid-template-columns: .86fr 1.14fr; align-items: start; gap: 52px; }
+    .consult-copy { padding-top: 10px; }
+    .consult-copy h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    .consult-copy > p { margin: 17px 0 25px; color: var(--muted); line-height: 1.8; }
+    .consult-points { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; color: #476155; font-size: .88rem; font-weight: 700; }
+    .consult-points li { display: flex; align-items: center; gap: 9px; }
+    .check { display: grid; width: 21px; height: 21px; place-items: center; border-radius: 50%; background: #dcebd2; color: var(--green); font-size: .75rem; }
+    .form-card { padding: clamp(23px, 4vw, 34px); border: 1px solid #e1e9dc; border-radius: 22px; background: var(--paper); box-shadow: var(--shadow); }
+    .form-card h3 { margin: 0; color: var(--forest); font-size: 1.3rem; letter-spacing: -.045em; }
+    .form-intro { margin: 7px 0 22px; color: var(--muted); font-size: .84rem; }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; margin-bottom: 7px; color: #344d41; font-size: .82rem; font-weight: 800; }
+    .field input { width: 100%; min-height: 49px; padding: 0 14px; border: 1px solid #d6e0d3; border-radius: 11px; outline: none; background: #fff; color: var(--ink); transition: border-color .18s, box-shadow .18s; }
+    .field input::placeholder { color: #98a79e; }
+    .field input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(46, 114, 86, .12); }
+    .consent { display: flex; align-items: flex-start; gap: 9px; margin: 4px 0 18px; color: var(--muted); font-size: .74rem; line-height: 1.6; }
+    .consent input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--green); }
+    .submit { width: 100%; }
+    .form-message { min-height: 1.4em; margin: 12px 0 0; color: var(--green); font-size: .8rem; font-weight: 750; }
+    .form-note { margin: 6px 0 0; color: #829188; font-size: .71rem; line-height: 1.6; }
+
+    .site-footer { padding: 30px 0; background: #14362d; color: #d1dfd4; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-brand { color: white; }
+    .footer-copy { margin: 5px 0 0; color: #adc0b3; font-size: .74rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; color: #d1dfd4; font-size: .75rem; }
+    .footer-cta { min-height: 44px; padding-inline: 17px; background: #d9e8c8; color: var(--forest); box-shadow: none; }
+    .footer-cta:hover { background: white; color: var(--forest); }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 12px; }
+      .hero-copy { max-width: 580px; }
+      .visual { min-height: 330px; }
+      .package-scene { height: 315px; }
+      .box { top: 62px; }
+      .consult-grid { grid-template-columns: 1fr; gap: 30px; }
+      .consult-copy { max-width: 620px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 34px, 520px); }
+      .site-header { padding: 15px 0; }
+      .nav-link { display: none; }
+      .nav .button { min-height: 43px; padding: 0 15px; font-size: .8rem; }
+      .brand { font-size: 1.08rem; }
+      .brand-mark { width: 32px; height: 32px; }
+      .hero { padding: 116px 0 52px; }
+      h1 { font-size: clamp(2.35rem, 11vw, 3.35rem); }
+      .hero-copy { margin: 17px 0 22px; font-size: .94rem; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .button { width: 100%; }
+      .visual { min-height: 290px; margin-top: 6px; }
+      .package-scene { height: 280px; transform: scale(.87); }
+      .box { top: 54px; left: 20%; width: 220px; height: 180px; }
+      .paper { top: 24px; right: 0; width: 125px; height: 164px; }
+      .mailers { right: 0; bottom: 2px; }
+      .mailer { width: 54px; height: 83px; }
+      .mailer:nth-child(2) { width: 70px; height: 100px; }
+      .mailer:nth-child(3) { width: 49px; height: 72px; }
+      .float-tag { bottom: 19px; left: -3px; padding: 10px 12px; font-size: .7rem; }
+      section { padding: 64px 0; }
+      .section-head { margin-bottom: 28px; }
+      .section-desc { font-size: .88rem; }
+      .problem-grid, .product-grid, .benefit-grid, .story-grid { grid-template-columns: 1fr; }
+      .problem-card { min-height: auto; padding: 21px; }
+      .problem-card h3 { margin-top: 14px; }
+      .product-art { height: 155px; }
+      .benefit-card { padding: 22px; }
+      .story-card { padding: 22px; }
+      .consult-grid { gap: 23px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-links { gap: 12px; }
+      .footer-inner > .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="그린팩 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M19.7 4.7c-7.2-.2-12.1 1.4-13.9 5.2-1.3 2.8.2 5.6 2.7 6.1 3.3.7 7.9-2.9 11.2-11.3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20c3.4-4.9 7.1-7.8 11.1-9.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        그린팩
+      </a>
+      <a class="nav-link" href="#products">제품 보기</a>
+      <a class="button" href="#consultation">무료 샘플 신청 <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">PACK BETTER, GROW GREENER</p>
+          <h1>포장부터<br><em>더 나은 선택</em>을 하세요</h1>
+          <p class="hero-copy">온라인 쇼핑몰의 첫인상을 바꾸는 친환경 포장재.<br>브랜드의 마음은 더 잘 전하고, 포장의 부담은 덜어보세요.</p>
+          <div class="hero-actions">
+            <a class="button" href="#consultation">무료 샘플 신청 <span aria-hidden="true">→</span></a>
+            <a class="button button-light" href="#products">그린팩 제품 둘러보기</a>
+          </div>
+          <p class="hero-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            소량 주문 상담 가능 · 샘플 비용 무료
+          </p>
+        </div>
+        <div class="visual" aria-label="친환경 택배 상자와 포장재 일러스트" role="img">
+          <div class="visual-glow"></div>
+          <div class="package-scene" aria-hidden="true">
+            <div class="paper"><div class="paper-leaf"><svg viewBox="0 0 80 80" fill="none"><path d="M62 15C38 14 20 23 17 41c-2 11 6 20 16 19 13-1 23-18 29-45Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M12 69c11-19 24-30 42-39" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div></div>
+            <div class="box"><div class="box-stamp"><svg viewBox="0 0 24 24" fill="none"><path d="M19.7 4.7c-7.2-.2-12.1 1.4-13.9 5.2-1.3 2.8.2 5.6 2.7 6.1 3.3.7 7.9-2.9 11.2-11.3Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20c3.4-4.9 7.1-7.8 11.1-9.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>GREEN<br>PACK</span></div></div>
+            <div class="mailers"><div class="mailer"></div><div class="mailer"></div><div class="mailer"></div></div>
+          </div>
+          <div class="float-tag"><svg viewBox="0 0 24 24" fill="none"><path d="M19.7 4.7c-7.2-.2-12.1 1.4-13.9 5.2-1.3 2.8.2 5.6 2.7 6.1 3.3.7 7.9-2.9 11.2-11.3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20c3.4-4.9 7.1-7.8 11.1-9.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> 지구를 생각하는 포장</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="problem" id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">A BETTER WAY TO SHIP</p>
+          <h2>포장 때문에 이런 고민,<br>하고 계신가요?</h2>
+          <p class="section-desc">매일 보내는 택배가 고객에게는 브랜드 경험이 되고,<br>사업자에게는 비용과 운영의 고민이 됩니다.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="problem-card">
+            <span class="problem-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.5V21" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+            <h3>포장 쓰레기가 신경 쓰여요</h3>
+            <p>과한 완충재와 일회용 포장으로 고객에게 미안한 마음이 들어요.</p>
+          </article>
+          <article class="problem-card">
+            <span class="problem-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8h14M6.5 8l-3 6h6l-3-6Zm11 0-3 6h6l-3-6ZM8 21h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>좋은 포장은 비쌀까 걱정돼요</h3>
+            <p>친환경 포장재로 바꾸고 싶지만 예산과 최소 주문 수량이 부담스러워요.</p>
+          </article>
+          <article class="problem-card">
+            <span class="problem-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19.5V8l8-4 8 4v11.5M8 19.5v-6h8v6M4 8l8 4 8-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>우리 브랜드다운 포장을 찾고 있어요</h3>
+            <p>제품은 좋은데 포장이 평범해서 브랜드의 가치가 잘 전해지지 않아요.</p>
+          </article>
+        </div>
+        <p class="problem-bottom">그린팩이 사장님의 포장 고민을 함께 풀어드립니다.</p>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">OUR PACKAGING</p>
+          <h2>필요한 포장부터<br>가볍게 바꿔보세요</h2>
+          <p class="section-desc">온라인 판매와 배송에 필요한 포장재를<br>상품과 브랜드에 맞춰 상담해 드립니다.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-art"><div class="product-shape" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m4 7.5 8-4.5 8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.5V21" stroke="currentColor" stroke-width="1.5"/></svg></div></div>
+            <div class="product-copy"><h3>택배 박스</h3><p>튼튼한 골판지 박스와 브랜드 인쇄 옵션을 상담해 보세요.</p></div>
+          </article>
+          <article class="product-card">
+            <div class="product-art"><div class="product-shape" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h14v16H5zM8 8h8M8 12h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 20v-3h8v3" stroke="currentColor" stroke-width="1.5"/></svg></div></div>
+            <div class="product-copy"><h3>종이 완충재</h3><p>제품을 안전하게 감싸고 개봉 경험을 더 기분 좋게 만듭니다.</p></div>
+          </article>
+          <article class="product-card">
+            <div class="product-art"><div class="product-shape" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8h16v11H4zM4 8l2-4h12l2 4M8 8v3m8-3v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 14h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+            <div class="product-copy"><h3>종이 테이프</h3><p>상자 마감까지 한결같은 인상을 주는 종이 테이프입니다.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" id="benefits">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">WHY GREENPACK</p>
+          <h2>작은 쇼핑몰도 편하게<br>시작할 수 있도록</h2>
+          <p class="section-desc">필요한 만큼, 내 브랜드에 어울리게, 믿을 수 있는 안내와 함께.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit-card"><span class="benefit-number">01</span><h3>소량부터 상담</h3><p>판매 규모와 발송량을 듣고 적합한 주문 수량과 구성을 함께 찾아봅니다.</p></article>
+          <article class="benefit-card"><span class="benefit-number">02</span><h3>샘플로 먼저 확인</h3><p>재질과 크기를 직접 확인한 뒤 우리 상품에 맞는 포장재를 선택하세요.</p></article>
+          <article class="benefit-card"><span class="benefit-number">03</span><h3>브랜드 맞춤 제안</h3><p>제품 종류와 포장 방식에 맞춰 실용적인 옵션과 인쇄 방향을 안내합니다.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stories" id="stories">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">FROM OUR PARTNERS</p>
+          <h2>함께 만들어갈<br>다음 고객 사례</h2>
+          <p class="section-desc">그린팩과 함께 포장을 바꾼 브랜드의 이야기가 이곳에 소개됩니다.</p>
+        </div>
+        <div class="story-grid">
+          <article class="story-card">
+            <span class="story-label">고객 사례 자리</span>
+            <blockquote>“브랜드에 어울리는 포장재를 찾고 계신가요? 이곳에 사장님의 변화와 실제 후기가 소개될 예정입니다.”</blockquote>
+            <div class="story-meta"><span class="story-avatar">A</span><span>고객사명 · 온라인 라이프스타일 숍</span></div>
+          </article>
+          <article class="story-card">
+            <span class="story-label">고객 사례 자리</span>
+            <blockquote>“샘플을 먼저 받아보고 우리 제품에 맞는 포장을 선택한 이야기를 이곳에 담아보세요.”</blockquote>
+            <div class="story-meta"><span class="story-avatar">B</span><span>고객사명 · 소규모 식품 브랜드</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="consult" id="consultation">
+      <div class="wrap consult-grid">
+        <div class="consult-copy">
+          <p class="section-kicker">FREE SAMPLE</p>
+          <h2>우리 브랜드에 맞는<br>샘플을 받아보세요</h2>
+          <p>이름과 연락처를 남겨주시면 포장 고민을 듣고 샘플과 상담 방법을 안내해 드립니다.</p>
+          <ul class="consult-points">
+            <li><span class="check">✓</span> 샘플 신청 비용 무료</li>
+            <li><span class="check">✓</span> 쇼핑몰 규모에 맞춘 상담</li>
+            <li><span class="check">✓</span> 부담 없는 제품 안내</li>
+          </ul>
+        </div>
+        <form class="form-card" id="sample-form">
+          <h3>무료 샘플 신청</h3>
+          <p class="form-intro">상담을 위해 아래 정보를 입력해 주세요.</p>
+          <div class="field">
+            <label for="customer-name">이름</label>
+            <input id="customer-name" name="name" type="text" autocomplete="name" placeholder="이름을 입력해 주세요" required>
+          </div>
+          <div class="field">
+            <label for="customer-phone">연락처</label>
+            <input id="customer-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" pattern="[0-9+() -]{8,20}" required>
+          </div>
+          <label class="consent" for="privacy-consent">
+            <input id="privacy-consent" name="privacy" type="checkbox" required>
+            <span>상담 연락을 위한 이름과 연락처 수집에 동의합니다. (필수)</span>
+          </label>
+          <button class="button submit" type="submit">무료 샘플 신청하기 <span aria-hidden="true">→</span></button>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <p class="form-note">현재 페이지는 신청 화면 시안입니다. 실제 접수를 받으려면 폼을 회사의 접수 시스템과 연결해야 합니다.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">G</span>그린팩</a>
+        <p class="footer-copy">작은 포장부터 더 나은 내일을 만듭니다.</p>
+      </div>
+      <div class="footer-links"><a href="#products">제품 소개</a><a href="#benefits">그린팩 장점</a><a href="#consultation">상담 문의</a></div>
+      <a class="button footer-cta" href="#consultation">무료 샘플 신청 <span aria-hidden="true">→</span></a>
+    </div>
+  </footer>
+
+  <script>
+    // 이 시안은 입력 내용을 확인하는 화면만 제공합니다.
+    // 실제 신청 접수는 회사 서버나 폼 서비스와 연결해야 합니다.
+    const sampleForm = document.querySelector("#sample-form");
+    const formMessage = document.querySelector("#form-message");
+
+    sampleForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!sampleForm.reportValidity()) return;
+      formMessage.textContent = "입력 내용을 확인했습니다. 실제 접수를 위해 폼 연결이 필요합니다.";
+    });
+  </script>
+</body>
+</html>
